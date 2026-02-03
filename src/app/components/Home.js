@@ -129,7 +129,7 @@ function HomePage() {
           {/* CV Link */}
           <article className="flex justify-center w-full z-10">
             <a
-              href="https://drive.google.com/file/d/1shjC_VXkKDy0psx4HHajeykAWE9W6H7M/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1iJMsNTgShP6c6D54jChtH93JpZzLSrKr/view?usp=drive_link"
               download="Ahmed-Fathy`s cv.pdf"
               className="text-center relative bg-gradient-to-r from-red-500 to-pink-600 z-10 w-72 h-[80px] mt-[20px] rounded-[40px] cursor-pointer max-md:h-[60px]"
               target="_blank"
