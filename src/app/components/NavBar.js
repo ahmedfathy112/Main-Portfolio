@@ -1,59 +1,32 @@
 import Link from "next/link";
-import { Home, User, FileText, Briefcase, Contact } from "lucide-react";
+import { Briefcase, Contact, FileText, Home, User } from "lucide-react";
 
 function NavBar() {
+  const links = [
+    { href: "/", label: "Home", icon: Home },
+    { href: "/pages/aboutPage", label: "About", icon: User },
+    { href: "/pages/Resume", label: "Resume", icon: FileText },
+    { href: "/pages/Projects", label: "Projects", icon: Briefcase },
+    { href: "/pages/contactMe", label: "Contact", icon: Contact },
+  ];
+
   return (
-    <>
-      <header className="w-full fixed left-[30%] bottom-1 z-[1000] mt-10 max-md:left-0 max-md:w-[100%]">
-        <nav className="w-[560px] h-28 bg-black rounded-2xl flex flex-row justify-center max-md:w-full">
+    <header className="fixed bottom-4 left-1/2 z-[1000] w-[calc(100%-1.5rem)] max-w-[640px] -translate-x-1/2">
+      <nav className="flex items-center justify-between rounded-full border border-white/10 bg-slate-950/75 px-2 py-2 shadow-[0_0_60px_rgba(34,211,238,0.14)] backdrop-blur-2xl">
+        {links.map(({ href, label, icon: Icon }) => (
           <Link
-            href="/"
-            className="m-[20px] max-md:m-[10px] cursor-pointer w-20 max-md:w-12 max-md:h-16 h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex justify-center items-center flex-col"
+            key={label}
+            href={href}
+            className="group flex flex-1 flex-col items-center justify-center rounded-full px-3 py-2 text-slate-300 transition duration-300 hover:bg-cyan-400/10 hover:text-cyan-200"
           >
-            <Home className="text-white text-[18px]" />
-            <h2 className="text-center text-white text-[18px] font-medium font-['Poppins'] mt-2 max-md:hidden">
-              Home
-            </h2>
+            <Icon className="h-4 w-4 transition duration-300 group-hover:scale-110" />
+            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] sm:text-xs">
+              {label}
+            </span>
           </Link>
-          <Link
-            href="/pages/aboutPage"
-            className="m-[20px] max-md:m-[10px] cursor-pointer w-20 max-md:w-12 max-md:h-16 h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex justify-center items-center flex-col"
-          >
-            <User className="text-white text-[18px] font-light" />
-            <h2 className="text-center text-white text-[18px] font-medium font-['Poppins'] mt-2 max-md:hidden">
-              About
-            </h2>
-          </Link>
-          <Link
-            href="/pages/Resume"
-            className="m-[20px] max-md:m-[10px] cursor-pointer w-20 max-md:w-12 max-md:h-16 h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex justify-center items-center flex-col"
-          >
-            <FileText className="text-white text-[18px] font-light" />
-            <h2 className="text-center text-white text-[18px] font-medium font-['Poppins'] mt-2 max-md:hidden">
-              Resume
-            </h2>
-          </Link>
-          <Link
-            href="/pages/Projects"
-            className="m-[20px] max-md:m-[10px] cursor-pointer w-20 max-md:w-12 max-md:h-16 h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex justify-center items-center flex-col"
-          >
-            <Briefcase className="text-white text-[18px]" />
-            <h2 className="text-center text-white text-[18px] font-medium font-['Poppins'] mt-2 max-md:hidden">
-              Projects
-            </h2>
-          </Link>
-          <Link
-            href="/pages/contactMe"
-            className="m-[20px] max-md:m-[10px] cursor-pointer w-20 max-md:w-12 max-md:h-16 h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex justify-center items-center flex-col"
-          >
-            <Contact className="text-white text-[18px] font-light" />
-            <h2 className="text-center text-white text-[18px] font-medium font-['Poppins'] mt-2 max-md:hidden">
-              Contact
-            </h2>
-          </Link>
-        </nav>
-      </header>
-    </>
+        ))}
+      </nav>
+    </header>
   );
 }
 
